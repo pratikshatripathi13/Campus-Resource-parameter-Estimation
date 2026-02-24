@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Saved Estimations{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5 animate-fade-in">
+    <div class="col-lg-8">
+        <h1 class="fw-bold text-white mb-2">My Saved Estimations</h1>
+        <p class="text-muted lead">History of your resource simulations and parameter results.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for record in records %}
+    <div class="col-md-4">
+        <div class="glass-card p-4 h-100">
+            <div class="d-flex justify-content-between mb-3">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill small">
+                    #{{ record.id }}
+                </span>
+                <span class="text-muted small">
+                    {{ record.created_at|date:"M d, Y" }}
+                </span>
+            </div>
+            <h5 class="fw-bold mb-3">
+                {{ record.title }}
+            </h5>
+
+            <div class="p-3 rounded-4 bg-white bg-opacity-5 mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted small">Efficiency:</span>
+                    <span class="fw-bold text-primary">
+                        {{ record.results.utilization }}%
+                    </span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted small">Status:</span>
+                    <span
+                        class="fw-bold {% if record.results.status == 'Optimal' %}text-success{% else %}text-warning{% endif %}">
+                        {{ record.results.status }}
+                    </span>
+                </div>
+            </div>
+
+            <button class="btn btn-outline-secondary btn-sm w-100 rounded-3">View Full Data</button>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <p class="text-muted">No estimations saved yet. <a href="{% url 'analytics:run_estimation' %}"
+                class="text-primary">Run one now</a>.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

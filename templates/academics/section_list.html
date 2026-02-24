@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Academics Schedule{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5 animate-fade-in">
+    <div class="col-lg-8">
+        <h1 class="fw-bold text-white mb-2">Class Schedule</h1>
+        <p class="text-muted lead">Live monitoring of active sections and room assignments.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for section in sections %}
+    <div class="col-lg-6">
+        <div class="glass-card p-4 h-100 border-start border-4 border-primary">
+            <div class="d-flex justify-content-between align-items-start mb-4">
+                <div>
+                    <div class="text-primary small fw-bold mb-1">
+                        {{ section.course.code }}
+                    </div>
+                    <h4 class="fw-bold text-white">
+                        {{ section.course.name }}
+                    </h4>
+                </div>
+                <div class="text-end">
+                    <span class="badge bg-primary bg-opacity-10 text-primary py-2 px-3 rounded-pill">
+                        {{ section.get_day_of_week_display }}
+                    </span>
+                    <div class="small text-muted mt-2 fw-bold text-uppercase">
+                        {{ section.start_time|time:"H:i" }}
+                        -
+                        {{ section.end_time|time:"H:i" }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-6">
+                    <div class="p-2 border-bottom border-secondary border-opacity-10">
+                        <small class="text-muted d-block mb-1">Instructor</small>
+                        <div class="fw-bold small text-white">
+                            {{ section.faculty.user.get_full_name|default:section.faculty.user.username }}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-2 border-bottom border-secondary border-opacity-10">
+                        <small class="text-muted d-block mb-1">Classroom</small>
+                        <div class="fw-bold small text-white">
+                            {{ section.classroom.room_number }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="mt-auto pt-4 border-top border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <div class="avatar-group d-flex me-2">
+                        <div class="rounded-circle border border-dark"
+                            style="width: 24px; height: 24px; background: #475569;"></div>
+                        <div class="rounded-circle border border-dark"
+                            style="width: 24px; height: 24px; background: #64748b; margin-left: -8px;"></div>
+                    </div>
+                    <span class="small text-muted ms-2">
+                        {{ section.students.count }} Enrolled
+                    </span>
+                </div>
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

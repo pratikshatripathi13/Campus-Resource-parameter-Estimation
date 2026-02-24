@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Run Estimation{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5 animate-fade-in">
+    <div class="col-lg-8">
+        <h1 class="fw-bold text-white mb-2">Resource Estimation Engine</h1>
+        <p class="text-muted lead">Simulate campus parameters and resource allocation outcomes.</p>
+    </div>
+</div>
+
+<div class="row g-5">
+    <div class="col-lg-5">
+        <div class="glass-card p-5 h-100">
+            <h4 class="fw-bold mb-4">Simulation Parameters</h4>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="form-label">Target Efficiency (%)</label>
+                    <input type="range" name="efficiency" class="form-range" min="0" max="100" value="85">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Workload Factor</label>
+                    <select name="workload" class="form-select rounded-3">
+                        <option value="low">Optimized / Low Density</option>
+                        <option value="med" selected>Standard Campus Load</option>
+                        <option value="high">Peak Institutional Load</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Data Retention Title</label>
+                    <input type="text" name="title" class="form-control rounded-3" placeholder="e.g., Q1 Capacity Plan"
+                        required>
+                </div>
+                <div class="d-grid mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-lg">Execute Simulation
+                        Engine</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="glass-card p-5 h-100 border-start border-primary border-4">
+            <h4 class="fw-bold mb-4">Past Validated Results</h4>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0"
+                    style="background: transparent !important;">
+                    <thead class="text-muted small text-uppercase">
+                        <tr>
+                            <th class="border-0">Title</th>
+                            <th class="border-0">Efficiency</th>
+                            <th class="border-0">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if records %}
+                        {% for record in records|slice:":5" %}
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
+                            <td class="py-3 border-0">
+                                <div class="fw-bold text-white">
+                                    {{ record.title }}
+                                </div>
+                                <small class="text-muted">
+                                    {{ record.created_at|date:"M d" }}
+                                </small>
+                            </td>
+                            <td class="py-3 border-0">
+                                <span class="text-primary fw-bold">
+                                    {{ record.results.utilization }}%
+                                </span>
+                            </td>
+                            <td class="py-3 border-0">
+                                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill small">
+                                    {{ record.results.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="3" class="text-center py-5 text-muted">No historical data available.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-4 pt-4 border-top border-secondary border-opacity-10 text-center">
+                <a href="{% url 'analytics:saved_estimations' %}" class="small text-muted text-decoration-none">
+                    View Complete History Reports &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

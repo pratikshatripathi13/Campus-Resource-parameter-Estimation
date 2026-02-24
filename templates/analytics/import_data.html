@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Bulk Data Import{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animate-fade-in">
+    <div class="col-lg-6">
+        <div class="glass-card p-5">
+            <h2 class="fw-bold mb-2 text-white">University Data Importer</h2>
+            <p class="text-muted mb-4">Upload institutional data in bulk via CSV files.</p>
+
+            {% if success %}
+            <div class="alert bg-success bg-opacity-10 text-success border-0 mb-4">
+                <h6 class="fw-bold mb-1">Import Complete</h6>
+                <p class="small mb-0">Successfully processed {{ results.count }} records.</p>
+                {% if results.errors %}
+                <hr class="border-success opacity-10">
+                <ul class="small mb-0">
+                    {% for error in results.errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="alert bg-danger bg-opacity-10 text-danger border-0 mb-4">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="form-label">Administrator Password (Re-verify)</label>
+                    <input type="password" name="admin_password" class="form-control" required>
+                    <div class="form-text text-muted small mt-2">
+                        For security, please confirm your password before bulk uploading institutional data.
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Data Category</label>
+                    <select name="entity_type" class="form-select">
+                        <option value="faculty">Faculty & Staff</option>
+                        <option value="course">Academic Courses</option>
+                        <option value="resource">Campus Resources</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Select CSV File</label>
+                    <input type="file" name="csv_file" class="form-control" accept=".csv" required>
+                    <div class="form-text text-muted small mt-2">
+                        Format: Ensure headers match entity fields (e.g., username, email, name, code).
+                    </div>
+                </div>
+
+                <div class="d-grid mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-3">Execute Bulk Upload</button>
+                    <a href="{% url 'analytics:dashboard' %}" class="btn btn-link text-muted mt-2 small">Return to
+                        Dashboard</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

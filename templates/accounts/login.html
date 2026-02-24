@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-5">
+        <div class="glass-card p-5 animate-fade-in">
+            <h2 class="fw-bold mb-4">Welcome Back</h2>
+
+            {% if form.errors or form.non_field_errors %}
+            <div class="alert bg-danger bg-opacity-10 text-danger border-0 small mb-4">
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                {% if field.errors %}{{ field.label }}: {{ field.errors|striptags }}{% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label mb-2">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100 mt-3">Sign In</button>
+            </form>
+            <p class="mt-4 text-center text-muted small">Don't have an account? <a href="{% url 'accounts:register' %}"
+                    class="fw-bold text-primary">Create one</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

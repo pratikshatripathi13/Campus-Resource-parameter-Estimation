@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}All Classrooms{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5 animate-fade-in">
+    <div class="col-lg-8">
+        <h1 class="fw-bold text-white mb-2">Classroom Directory</h1>
+        <p class="text-muted lead">Resource allocation and capacity management across blocks.</p>
+    </div>
+</div>
+
+<div class="glass-card p-4 overflow-hidden shadow-2xl">
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0" style="background: transparent !important;">
+            <thead class="text-muted small text-uppercase" style="background: rgba(255,255,255,0.02);">
+                <tr>
+                    <th class="p-4 border-0">Room</th>
+                    <th class="p-4 border-0">Block</th>
+                    <th class="p-4 border-0">Type</th>
+                    <th class="p-4 border-0">Capacity</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in classrooms %}
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
+                    <td class="p-4 border-0 fw-bold">{{ room.room_number }}</td>
+                    <td class="p-4 border-0">
+                        <a href="{% url 'resources:block_detail' room.block.pk %}"
+                            class="text-muted text-decoration-none hover-primary">{{ room.block.name }}</a>
+                    </td>
+                    <td class="p-4 border-0">
+                        <span
+                            class="badge bg-secondary bg-opacity-10 text-muted border border-secondary border-opacity-25 small px-3 py-2 rounded-pill">
+                            {{ room.get_facility_type_display }}
+                        </span>
+                    </td>
+                    <td class="p-4 border-0">
+                        <div class="d-flex align-items-center">
+                            <span class="fw-bold me-2">{{ room.capacity }}</span>
+                            <div class="progress flex-grow-1" style="width: 50px; height: 4px;">
+                                <div class="progress-bar" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

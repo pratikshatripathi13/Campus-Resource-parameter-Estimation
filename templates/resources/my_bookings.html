@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col">
+        <h1 class="fw-bold">My Resource Requests</h1>
+        <p class="text-muted">History and status of your booking requests.</p>
+    </div>
+    <div class="col-auto">
+        <a href="{% url 'resources:booking_request' %}" class="btn btn-primary rounded-pill px-4">New Request</a>
+    </div>
+</div>
+
+<div class="glass-card p-4">
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0" style="background: transparent !important;">
+            <thead class="text-muted small text-uppercase">
+                <tr>
+                    <th class="border-0">Resource</th>
+                    <th class="border-0">Timing</th>
+                    <th class="border-0">Status</th>
+                    <th class="border-0">Requested On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td class="border-0 py-3">
+                        <div class="fw-bold">
+                            {{ booking.resource|default:booking.classroom }}
+                        </div>
+                        <small class="text-muted">
+                            {{ booking.purpose|truncatechars:50 }}
+                        </small>
+                    </td>
+                    <td class="border-0 py-3">
+                        <div class="small">
+                            {{ booking.start_time|date:"M d, H:i" }}
+                        </div>
+                        <div class="text-muted small">
+                            to
+                            {{ booking.end_time|date:"H:i" }}
+                        </div>
+                    </td>
+                    <td class="border-0 py-3">
+                        <span
+                            class="badge {% if booking.status == 'Approved' %}bg-success{% elif booking.status == 'Rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %} p-2 px-3 rounded-pill">
+                            {{ booking.status }}
+                        </span>
+                    </td>
+                    <td class="border-0 py-3 text-muted small">
+                        {{ booking.created_at|date:"M d, Y" }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-5 text-muted">You haven't made any booking requests yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
